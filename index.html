@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Keyboard Music Player</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial, sans-serif;
+    margin-top:50px;
+}
+
+.keyboard button{
+    font-size:30px;
+    padding:20px 30px;
+    margin:15px;
+    cursor:pointer;
+    border-radius:15px;
+    border:none;
+    background:#222;
+    color:white;
+}
+
+.keyboard button:hover{
+    background:#444;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Press Keyboard A or B OR Click Buttons</h2>
+
+<div class="keyboard">
+<button onclick="playSong('A')">A</button>
+<button onclick="playSong('B')">B</button>
+</div>
+
+<audio id="songA" src="SONG_URL_A.mp3"></audio>
+<audio id="songB" src="SONG_URL_B.mp3"></audio>
+
+<script>
+
+function playSong(key){
+
+    if(key === "A"){
+        document.getElementById("songA").play();
+        document.getElementById("songB").pause();
+        document.getElementById("songB").currentTime = 0;
+    }
+
+    if(key === "B"){
+        document.getElementById("songB").play();
+        document.getElementById("songA").pause();
+        document.getElementById("songA").currentTime = 0;
+    }
+}
+
+document.addEventListener("keydown", function(event){
+    playSong(event.key.toUpperCase());
+});
+
+</script>
+
+</body>
+</html>
